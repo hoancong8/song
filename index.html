@@ -461,6 +461,7 @@
 
     <div class="toolbar" aria-label="Công cụ hát">
       <div class="ctrl-group">
+        <button class="btn-sm active" id="toggleVoice" title="Bật/tắt giọng đọc theo lời">🎤 Giọng</button>
         <button class="btn-sm active" id="toggleSound" title="Bật/tắt nhạc nền">🔊 Nhạc</button>
         <button class="btn-sm" id="pickAudio" title="Chọn file nhạc/beat trên máy">🎵 MP3</button>
         <input type="file" id="audioFile" accept="audio/*" hidden />
@@ -523,6 +524,7 @@
 
     const state = {
       fontSize: 21,
+      voiceOn: true,
       soundOn: true,
       hasAudioFile: false,
       playing: false,
@@ -567,7 +569,7 @@
           wordPos++;
           return { wi, tok };
         });
-        LINES.push({ section: sec.label, chorus: sec.chorus, parts, start, end: WORD_META.length });
+        LINES.push({ section: sec.label, chorus: sec.chorus, rawText: item.text, parts, start, end: WORD_META.length });
       });
     });
 
@@ -656,9 +658,29 @@
       return WORD_META[state.wordIdx].lineIdx;
     }
 
+    function stopVoice() {
+      if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
+    }
+
+    function speakLine(lineIdx) {
+      if (!state.voiceOn || state.hasAudioFile || typeof speechSynthesis === "undefined") return;
+      const line = LINES[lineIdx];
+      if (!line) return;
+      stopVoice();
+      const u = new SpeechSynthesisUtterance(line.rawText.replace(/\.\.\./g, ", "));
+      const vi = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith("vi"));
+      if (vi) u.voice = vi;
+      u.lang = "vi-VN";
+      u.rate = Math.min(1.6, Math.max(0.6, 0.88 * state.speed));
+      u.pitch = 1.05;
+      u.volume = 0.95;
+      speechSynthesis.speak(u);
+    }
+
     function renderSong(force = false) {
       const lineIdx = currentLineIndex();
-      if (force || lineIdx !== renderedLineIdx) {
+      const lineChanged = force || lineIdx !== renderedLineIdx;
+      if (lineChanged) {
         renderedLineIdx = lineIdx;
         const cur = LINES[lineIdx];
         const next = LINES[lineIdx + 1];
@@ -685,6 +707,7 @@
             </div>
           </section>
         `;
+        if (state.playing && state.wordIdx < WORD_META.length) speakLine(lineIdx);
       }
       syncWordStates();
     }
@@ -733,6 +756,14 @@
         }
       }
     });
+
+    document.getElementById("toggleVoice").onclick = (e) => {
+      state.voiceOn = !state.voiceOn;
+      e.currentTarget.classList.toggle("active", state.voiceOn);
+      e.currentTarget.textContent = state.voiceOn ? "🎤 Giọng" : "🎤 Tắt";
+      if (!state.voiceOn) stopVoice();
+      else if (state.playing) speakLine(currentLineIndex());
+    };
 
     document.getElementById("toggleSound").onclick = (e) => {
       state.soundOn = !state.soundOn;
@@ -799,11 +830,12 @@
         if (state.soundOn) ensureAudio();
         if (state.hasAudioFile) bgAudio.play().catch(() => {});
         if (state.wordIdx < 0 || state.wordIdx >= WORD_META.length) state.wordIdx = 0;
-        renderSong();
+        renderSong(true);
         playWordCue(state.wordIdx);
         scheduleNextWord();
-      } else if (state.hasAudioFile) {
-        bgAudio.pause();
+      } else {
+        stopVoice();
+        if (state.hasAudioFile) bgAudio.pause();
       }
     }
 
