@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0d14" />
+  <title>Thương Em Là Điều Không Thể Ngờ — Hát &amp; Hợp Âm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080712;
+      --bg-glow-1: rgba(255, 78, 205, 0.24);
+      --bg-glow-2: rgba(0, 229, 255, 0.20);
+      --bg-glow-3: rgba(255, 196, 61, 0.18);
+      --card: rgba(18, 16, 36, 0.72);
+      --card-chorus: rgba(34, 15, 42, 0.80);
+      --border: rgba(255, 255, 255, 0.13);
+      --text: #fbfaff;
+      --muted: #b2b0d0;
+      --chord: #ffd166;
+      --chord-bg: linear-gradient(135deg, rgba(255, 126, 179, 0.26), rgba(255, 209, 102, 0.24));
+      --accent: #ff5ca8;
+      --accent-2: #ffd166;
+      --accent-3: #5efce8;
+      --dock: rgba(16, 14, 32, 0.88);
+      --active-line: rgba(255, 255, 255, 0.08);
+      --sheet: #17142b;
+    }
+
+    [data-theme="light"] {
+      --bg: #fff5f8;
+      --bg-glow-1: rgba(255, 92, 168, 0.16);
+      --bg-glow-2: rgba(56, 189, 248, 0.18);
+      --bg-glow-3: rgba(245, 158, 11, 0.15);
+      --card: rgba(255, 255, 255, 0.86);
+      --card-chorus: rgba(255, 245, 250, 0.94);
+      --border: rgba(120, 40, 140, 0.14);
+      --text: #221633;
+      --muted: #6e5f85;
+      --chord: #c026d3;
+      --chord-bg: linear-gradient(135deg, rgba(236, 72, 153, 0.15), rgba(245, 158, 11, 0.16));
+      --accent: #ec4899;
+      --accent-2: #f59e0b;
+      --accent-3: #06b6d4;
+      --dock: rgba(255, 250, 253, 0.92);
+      --active-line: rgba(236, 72, 153, 0.08);
+      --sheet: #ffffff;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      min-height: 100%;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -15%;
+      pointer-events: none;
+      background:
+        radial-gradient(60vw 45vh at 18% 12%, var(--bg-glow-1), transparent 65%),
+        radial-gradient(65vw 45vh at 85% 22%, var(--bg-glow-2), transparent 65%),
+        radial-gradient(65vw 50vh at 50% 88%, var(--bg-glow-3), transparent 65%);
+      animation: aurora 11s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes aurora {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-3%, 4%, 0) scale(1.08); }
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: calc(16px + env(safe-area-inset-top)) 16px calc(120px + env(safe-area-inset-bottom));
+    }
+
+    .hero {
+      padding: 18px 18px 16px;
+      border-radius: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      margin-bottom: 12px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--chord-bg);
+      color: var(--chord);
+    }
+
+    .pill.subtle {
+      background: var(--active-line);
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(23px, 6.2vw, 30px);
+      line-height: 1.22;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Compact mobile toolbar */
+    .toolbar {
+      position: sticky;
+      top: calc(8px + env(safe-area-inset-top));
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      margin-bottom: 14px;
+      border-radius: 16px;
+      background: var(--dock);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .toolbar::-webkit-scrollbar { display: none; }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    button:active { transform: scale(0.95); }
+
+    .btn-sm {
+      height: 32px;
+      min-width: 32px;
+      padding: 0 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .btn-sm.active {
+      background: var(--chord-bg);
+      border-color: var(--chord);
+      color: var(--chord);
+    }
+
+    .tone-badge {
+      min-width: 44px;
+      height: 32px;
+      padding: 0 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--chord);
+      background: var(--chord-bg);
+      border-color: transparent;
+    }
+
+    /* Stage 2-line colorful karaoke card */
+    .stage-card {
+      position: relative;
+      border-radius: 26px;
+      padding: 18px 16px 20px;
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.34), 0 0 36px rgba(255, 92, 168, 0.12);
+      overflow: hidden;
+    }
+
+    .stage-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 1.5px;
+      border-radius: inherit;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    .stage-card.chorus {
+      background: var(--card-chorus);
+      box-shadow: 0 18px 52px rgba(255, 92, 168, 0.24), 0 0 42px rgba(255, 209, 102, 0.16);
+    }
+
+    .stage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .sec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 92, 168, 0.22), rgba(94, 252, 232, 0.18));
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .stage-card.chorus .sec-badge {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #1a1020;
+      border-color: transparent;
+    }
+
+    .eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .eq i {
+      display: block;
+      width: 2.5px;
+      height: 4px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: height 0.2s;
+    }
+    .is-playing .eq i { animation: eqDance 0.7s ease-in-out infinite alternate; }
+    .is-playing .eq i:nth-child(2) { animation-delay: 0.15s; }
+    .is-playing .eq i:nth-child(3) { animation-delay: 0.3s; }
+    .is-playing .eq i:nth-child(4) { animation-delay: 0.1s; }
+    @keyframes eqDance {
+      from { height: 3px; }
+      to   { height: 12px; }
+    }
+
+    .nav-lines {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      height: 4px;
+      border-radius: 999px;
+      background: var(--active-line);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent-3), var(--accent), var(--accent-2));
+      transition: width 0.35s ease;
+    }
+
+    .lyrics {
+      font-size: var(--lyric-size, 20px);
+      line-height: 1.72;
+      font-weight: 600;
+    }
+
+    .line-slot {
+      min-height: 76px;
+      padding: 12px 12px;
+      border-radius: 18px;
+      word-break: break-word;
+    }
+
+    .line-slot.current {
+      background: linear-gradient(135deg, rgba(255, 92, 168, 0.11), rgba(94, 252, 232, 0.08));
+      border: 1px solid var(--border);
+      font-size: 1.08em;
+      animation: lineIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .line-slot.next {
+      margin-top: 12px;
+      opacity: 0.56;
+      font-size: 0.9em;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px dashed var(--border);
+      transition: opacity 0.2s ease;
+    }
+    .line-slot.next:active { opacity: 0.85; }
+
+    .next-tag {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-3);
+      margin-bottom: 4px;
+    }
+
+    @keyframes lineIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .w {
+      display: inline-block;
+      vertical-align: bottom;
+      transition: opacity 0.6s ease, transform 0.6s ease, filter 0.6s ease;
+    }
+
+    .w.now {
+      background: linear-gradient(90deg, var(--accent-2), var(--accent), var(--accent-3));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 10px rgba(255, 92, 168, 0.55));
+      transform: translateY(-2px) scale(1.07);
+    }
+
+    .w.now .ch {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #16101d;
+      box-shadow: 0 4px 14px rgba(255, 92, 168, 0.45);
+    }
+
+    .w.sung {
+      opacity: 0;
+      transform: translateY(-12px) scale(0.88);
+      filter: blur(5px);
+      pointer-events: none;
+    }
+
+    .done-banner {
+      text-align: center;
+      padding: 14px 8px 4px;
+      font-size: 14px;
+      font-weight: 600;
+      background: linear-gradient(90deg, var(--accent-3), var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Chord + anchored word */
+    .cw {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      vertical-align: bottom;
+      margin-top: 0.4em;
+    }
+
+    .ch {
+      font-size: 0.72em;
+      line-height: 1.15;
+      font-weight: 700;
+      color: var(--chord);
+      background: var(--chord-bg);
+      padding: 1px 6px;
+      border-radius: 6px;
+      margin-bottom: 3px;
+      margin-right: 4px;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .ch:active { filter: brightness(1.15); }
+
+    .hide-chords .ch { display: none; }
+    .hide-chords .cw { margin-top: 0; }
+    .hide-chords .lyrics { line-height: 1.85; }
+
+    /* Bottom Floating Dock */
+    .bottom-dock {
+      position: fixed;
+      left: 50%;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 516px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 20px;
+      background: var(--dock);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .play-btn {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 13px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #16120e;
+      font-weight: 700;
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .speed-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .speed-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+      min-width: 34px;
+      text-align: right;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--border);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--chord);
+      border: 2px solid var(--bg);
+      cursor: pointer;
+    }
+
+    /* Chord Sheet Modal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 40;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    .backdrop.open { display: flex; }
+
+    .sheet {
+      width: 100%;
+      max-width: 420px;
+      background: var(--sheet);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 18px 20px calc(18px + env(safe-area-inset-bottom));
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      animation: slideUp 0.18s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .sheet-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--chord);
+    }
+
+    .chord-svg {
+      width: 170px;
+      height: auto;
+      margin: 4px auto 8px;
+      display: block;
+    }
+
+    .sheet-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="meta-row">
+        <span class="pill" id="tonePill">Tone C · Capo 3 (Eb)</span>
+        <span class="pill subtle">Điệu Ballad</span>
+        <span class="pill subtle">Hợp âm cơ bản</span>
+      </div>
+      <h1>Thương Em Là Điều Không Thể Ngờ</h1>
+      <p class="subtitle">Triết Phạm · Noo Phước Thịnh · Bấm Bắt đầu hát — hát tới đâu chữ biến mất theo tới đó</p>
+    </header>
+
+    <div class="toolbar" aria-label="Công cụ hát">
+      <div class="ctrl-group">
+        <button class="btn-sm" id="toneDown" aria-label="Giảm tone">−</button>
+        <button class="tone-badge" id="toneReset" title="Về tone gốc">C</button>
+        <button class="btn-sm" id="toneUp" aria-label="Tăng tone">+</button>
+      </div>
+      <div class="ctrl-group">
+        <button class="btn-sm active" id="toggleChords">Hợp âm</button>
+        <button class="btn-sm" id="fontDown" aria-label="Chữ nhỏ hơn">A−</button>
+        <button class="btn-sm" id="fontUp" aria-label="Chữ lớn hơn">A+</button>
+        <button class="btn-sm" id="toggleTheme" aria-label="Đổi giao diện">☀︎</button>
+      </div>
+    </div>
+
+    <div id="songContainer"></div>
+  </main>
+
+  <div class="bottom-dock">
+    <button class="play-btn" id="scrollToggle">▶ Hát</button>
+    <button class="btn-sm" id="resetSing" title="Hiện lại toàn bộ lời" aria-label="Hát lại">↺</button>
+    <div class="speed-wrap">
+      <input type="range" id="speedRange" min="5" max="20" value="10" aria-label="Nhịp hát" />
+      <span class="speed-label" id="speedLabel">1.0x</span>
+    </div>
+    <button class="btn-sm" id="wakeBtn" title="Giữ màn hình luôn sáng">☀ Giữ sáng</button>
+  </div>
+
+  <div class="backdrop" id="chordBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-title" id="sheetTitle">C</span>
+        <button class="btn-sm" id="closeSheet">Đóng</button>
+      </div>
+      <div id="diagramBox"></div>
+      <p class="sheet-note" id="sheetNote"></p>
+    </div>
+  </div>
+
+  <script>
+    const SONG_SECTIONS = [
+      {
+        label: "Lời 1",
+        chorus: false,
+        lines: [
+          "[C]Yêu em... dù là đơn [F]phương thế thôi",
+          "Sao [Dm7]chẳng thể nói ra trước [G7]đôi môi kia",
+          "[C]Thương em... là điều anh [F]không thể ngờ",
+          "Ngăn [Dm7]nỗi nhớ cũng không thể [G7]ngăn trái tim"
+        ]
+      },
+      {
+        label: "Chuyển đoạn",
+        chorus: false,
+        lines: [
+          "Ngần ngại chôn [E7]sâu yêu thương",
+          "Anh [Am]giấu đi tâm sự [Dm7]mỗi khi bên cạnh [Fm6]nhau",
+          "Chỉ biết [E7]lặng thinh ngắm [Am]nhìn",
+          "Một ngôi [Dm7]sao nhỏ bé [F]làm tim anh mãi [G7]mong chờ"
+        ]
+      },
+      {
+        label: "Điệp khúc",
+        chorus: true,
+        lines: [
+          "Là anh cố [Fmaj7]chấp yêu em, dù không thể [Em]nói thành lời",
+          "[E7]Vì dại khờ anh thu mình trong suy [Am]tư của [Gm7]em [C7]",
+          "[Fmaj7]Dù muộn sầu hay [G]thương nhớ anh xin [E7]một mình mang [Am]hết",
+          "Chỉ mong [Dm7]bờ mi em không [C]vương chút buồn",
+          "Và [F]nụ cười em luôn [G7]trên bờ [C]môi"
+        ]
+      }
+    ];
+
+    const NOTES_SHARP = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+    const NOTES_FLAT  = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
+    const FLAT_KEYS = new Set([1, 3, 5, 8, 10]); // Db, Eb, F, Ab, Bb
+
+    // [E, A, D, G, B, e] (-1 = mute, 0 = open, >0 = fret)
+    const CHORD_SHAPES = {
+      C:     [-1, 3, 2, 0, 1, 0],
+      C7:    [-1, 3, 2, 3, 1, 0],
+      Cm:    [-1, 3, 5, 5, 4, 3],
+      Cm7:   [-1, 3, 5, 3, 4, 3],
+      D:     [-1, -1, 0, 2, 3, 2],
+      D7:    [-1, -1, 0, 2, 1, 2],
+      Dm:    [-1, -1, 0, 2, 3, 1],
+      Dm7:   [-1, -1, 0, 2, 1, 1],
+      E:     [0, 2, 2, 1, 0, 0],
+      E7:    [0, 2, 0, 1, 0, 0],
+      Em:    [0, 2, 2, 0, 0, 0],
+      Em7:   [0, 2, 2, 0, 3, 0],
+      F:     [1, 3, 3, 2, 1, 1],
+      F7:    [1, 3, 1, 2, 1, 1],
+      Fm:    [1, 3, 3, 1, 1, 1],
+      Fm6:   [1, 3, 0, 1, 1, 1],
+      Fm7:   [1, 3, 1, 1, 1, 1],
+      Cmaj7: [-1, 3, 2, 0, 0, 0],
+      Dmaj7: [-1, -1, 0, 2, 2, 2],
+      Emaj7: [0, 2, 1, 1, 0, 0],
+      Fmaj7: [-1, -1, 3, 2, 1, 0],
+      Gmaj7: [3, 2, 0, 0, 0, 2],
+      G:     [3, 2, 0, 0, 0, 3],
+      G7:    [3, 2, 0, 0, 0, 1],
+      Gm:    [3, 5, 5, 3, 3, 3],
+      Gm7:   [3, 5, 3, 3, 3, 3],
+      A:     [-1, 0, 2, 2, 2, 0],
+      A7:    [-1, 0, 2, 0, 2, 0],
+      Am:    [-1, 0, 2, 2, 1, 0],
+      Am7:   [-1, 0, 2, 0, 1, 0],
+      Bb:    [-1, 1, 3, 3, 3, 1],
+      Bbm:   [-1, 1, 3, 3, 2, 1],
+      B:     [-1, 2, 4, 4, 4, 2],
+      B7:    [-1, 2, 1, 2, 0, 2],
+      Bm:    [-1, 2, 4, 4, 3, 2],
+      Bm7:   [-1, 2, 4, 2, 3, 2]
+    };
+
+    const state = {
+      semitones: 0,
+      fontSize: 20,
+      showChords: true,
+      playing: false,
+      wordIdx: -1,
+      speed: 1.0,
+      wakeLock: null
+    };
+    let singTimer = null;
+    let renderedKey = "";
+
+    function wordWeight(rawToken, isLastInLine, isLastInSection) {
+      const plain = rawToken.replace(/\[[^\]]+\]/g, "");
+      if (!plain) return 0.45;
+      let w = 1;
+      if (plain.endsWith("...")) w += 1.3;
+      else if (plain.endsWith(",")) w += 0.45;
+      if (isLastInLine) w += isLastInSection ? 1.2 : 0.65;
+      return w;
+    }
+
+    // Flatten sections into indexed lines & word offsets once
+    const LINES = [];
+    const WORD_META = [];
+    SONG_SECTIONS.forEach(sec => {
+      sec.lines.forEach((raw, li) => {
+        const isLastInSec = li === sec.lines.length - 1;
+        const tokens = raw.split(/(\s+)/);
+        const lastNonSpace = tokens.reduce((acc, t, idx) => (t && !/^\s+$/.test(t) ? idx : acc), -1);
+        const start = WORD_META.length;
+        const parts = tokens.map((tok, idx) => {
+          if (!tok || /^\s+$/.test(tok)) return { space: tok };
+          const wi = WORD_META.length;
+          WORD_META.push({ weight: wordWeight(tok, idx === lastNonSpace, isLastInSec), lineIdx: LINES.length });
+          return { wi, tok };
+        });
+        LINES.push({ section: sec.label, chorus: sec.chorus, parts, start, end: WORD_META.length });
+      });
+    });
+
+    function noteIndex(note) {
+      let idx = NOTES_SHARP.indexOf(note);
+      if (idx === -1) idx = NOTES_FLAT.indexOf(note);
+      return idx;
+    }
+
+    function transposeChord(chord, semi) {
+      const m = chord.match(/^([A-G][#b]?)(.*)$/);
+      if (!m) return chord;
+      const idx = noteIndex(m[1]);
+      if (idx === -1) return chord;
+      const next = (idx + semi + 120) % 12;
+      const palette = FLAT_KEYS.has(next) ? NOTES_FLAT : NOTES_SHARP;
+      return palette[next] + m[2];
+    }
+
+    // Compute guitar shape: direct lookup or movable E/A-string barre fallback
+    function getChordShape(chord) {
+      if (CHORD_SHAPES[chord]) return CHORD_SHAPES[chord];
+      const m = chord.match(/^([A-G][#b]?)(.*)$/);
+      if (!m) return null;
+      const idx = noteIndex(m[1]);
+      if (idx === -1) return null;
+      const suffix = m[2];
+      const baseTemplates = {
+        "":     { root: 4, shape: [0, 2, 2, 1, 0, 0] },
+        "m":    { root: 4, shape: [0, 2, 2, 0, 0, 0] },
+        "7":    { root: 4, shape: [0, 2, 0, 1, 0, 0] },
+        "m7":   { root: 4, shape: [0, 2, 0, 0, 0, 0] },
+        "m6":   { root: 4, shape: [0, 2, 2, 0, 2, 0] },
+        "maj7": { root: 9, shape: [-1, 0, 2, 1, 2, 0] }
+      };
+      const tpl = baseTemplates[suffix];
+      if (!tpl) return null;
+      const shift = (idx - tpl.root + 12) % 12;
+      return tpl.shape.map(f => (f < 0 ? -1 : f + shift));
+    }
+
+    function renderChordSVG(chord) {
+      const frets = getChordShape(chord);
+      if (!frets) return `<p class="sheet-note">Chưa có sơ đồ cho hợp âm này.</p>`;
+      const positives = frets.filter(f => f > 0);
+      const maxFret = Math.max(4, ...positives);
+      const minFret = positives.length ? Math.min(...positives) : 1;
+      const startFret = maxFret <= 4 ? 1 : minFret;
+      const cols = 6, rows = 4;
+      const padX = 24, padTop = 26, w = 22, h = 24;
+      let svg = `<svg class="chord-svg" viewBox="0 0 160 135" aria-hidden="true">`;
+
+      // Nut or fret label
+      if (startFret === 1) {
+        svg += `<rect x="${padX}" y="${padTop - 3}" width="${w * 5}" height="4" rx="1.5" fill="currentColor"/>`;
+      } else {
+        svg += `<text x="6" y="${padTop + 16}" font-size="11" font-weight="700" fill="var(--chord)">${startFret}fr</text>`;
+      }
+
+      for (let r = 0; r <= rows; r++) {
+        const y = padTop + r * h;
+        svg += `<line x1="${padX}" y1="${y}" x2="${padX + w * 5}" y2="${y}" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>`;
+      }
+      for (let c = 0; c < cols; c++) {
+        const x = padX + c * w;
+        svg += `<line x1="${x}" y1="${padTop}" x2="${x}" y2="${padTop + h * rows}" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2"/>`;
+        const f = frets[c];
+        if (f === -1) {
+          svg += `<text x="${x}" y="${padTop - 9}" text-anchor="middle" font-size="12" fill="var(--muted)">×</text>`;
+        } else if (f === 0) {
+          svg += `<circle cx="${x}" cy="${padTop - 13}" r="4" fill="none" stroke="var(--chord)" stroke-width="1.5"/>`;
+        } else {
+          const cy = padTop + (f - startFret + 0.5) * h;
+          svg += `<circle cx="${x}" cy="${cy}" r="6.8" fill="var(--chord)"/>`;
+        }
+      }
+      svg += `</svg>`;
+      return svg;
+    }
+
+    function formatToken(token, semi) {
+      const re = /\[([^\]]+)\]([^\s\[]*)/g;
+      let out = "";
+      let last = 0;
+      let m;
+      while ((m = re.exec(token)) !== null) {
+        if (m.index > last) out += escapeHTML(token.slice(last, m.index));
+        const ch = transposeChord(m[1], semi);
+        const word = m[2] ? escapeHTML(m[2]) : "&nbsp;&nbsp;";
+        out += `<span class="cw"><span class="ch" data-chord="${escapeHTML(ch)}">${escapeHTML(ch)}</span><span>${word}</span></span>`;
+        last = re.lastIndex;
+      }
+      if (last < token.length) out += escapeHTML(token.slice(last));
+      return out;
+    }
+
+    function parseLineHTML(lineIdx, semi) {
+      const line = LINES[lineIdx];
+      return line.parts.map(p =>
+        p.space !== undefined
+          ? p.space
+          : `<span class="w" data-wi="${p.wi}">${formatToken(p.tok, semi)}</span>`
+      ).join("");
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[s]));
+    }
+
+    function currentLineIndex() {
+      if (state.wordIdx < 0) return 0;
+      if (state.wordIdx >= WORD_META.length) return LINES.length - 1;
+      return WORD_META[state.wordIdx].lineIdx;
+    }
+
+    function renderSong(force = false) {
+      const lineIdx = currentLineIndex();
+      const key = `${lineIdx}:${state.semitones}`;
+      if (force || key !== renderedKey) {
+        renderedKey = key;
+        renderedLineIdx = lineIdx;
+        const cur = LINES[lineIdx];
+        const next = LINES[lineIdx + 1];
+        const container = document.getElementById("songContainer");
+        container.innerHTML = `
+          <section class="stage-card ${cur.chorus ? "chorus" : ""}">
+            <div class="stage-head">
+              <span class="sec-badge">
+                <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                ${cur.chorus ? "★ " : ""}${cur.section}
+              </span>
+              <div class="nav-lines">
+                <button class="btn-sm" id="prevLineBtn" aria-label="Câu trước" ${lineIdx === 0 ? "disabled" : ""}>‹</button>
+                <span>${lineIdx + 1}/${LINES.length}</span>
+                <button class="btn-sm" id="nextLineBtn" aria-label="Câu sau" ${!next ? "disabled" : ""}>›</button>
+              </div>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+            <div class="lyrics">
+              <div class="line-slot current" data-li="${lineIdx}">${parseLineHTML(lineIdx, state.semitones)}</div>
+              ${next
+                ? `<div class="line-slot next" data-li="${lineIdx + 1}"><span class="next-tag">Câu tiếp theo</span>${parseLineHTML(lineIdx + 1, state.semitones)}</div>`
+                : `<div class="done-banner" id="doneBanner">${state.wordIdx >= WORD_META.length ? "✨ Đã hết bài · Bấm ↺ để hát lại" : "✦ Câu cuối cùng"}</div>`
+              }
+            </div>
+          </section>
+        `;
+      }
+      syncWordStates();
+
+      const tone = transposeChord("C", state.semitones);
+      const capo = ((3 - state.semitones) % 12 + 12) % 12;
+      document.getElementById("toneReset").textContent = tone;
+      document.getElementById("tonePill").textContent =
+        capo === 0 ? `Tone ${tone} · Không Capo (Eb)` : `Tone ${tone} · Capo ${capo} (Eb)`;
+    }
+
+    function syncWordStates() {
+      const words = document.querySelectorAll(".line-slot.current .w");
+      words.forEach(el => {
+        const i = Number(el.dataset.wi);
+        el.classList.toggle("sung", state.wordIdx >= 0 && i < state.wordIdx);
+        el.classList.toggle("now", i === state.wordIdx);
+      });
+      const fill = document.getElementById("progFill");
+      if (fill) {
+        const pct = state.wordIdx < 0 ? 0 : Math.min(100, Math.round(((state.wordIdx + 1) / WORD_META.length) * 100));
+        fill.style.width = pct + "%";
+      }
+      const done = document.getElementById("doneBanner");
+      if (done && state.wordIdx >= WORD_META.length) {
+        done.textContent = "✨ Đã hết bài · Bấm ↺ để hát lại";
+      }
+    }
+
+    function jumpToLine(li) {
+      const clamped = Math.max(0, Math.min(LINES.length - 1, li));
+      state.wordIdx = state.playing ? LINES[clamped].start : (clamped === 0 && state.wordIdx < 0 ? -1 : LINES[clamped].start);
+      renderSong(true);
+      if (state.playing) scheduleNextWord();
+    }
+
+    // Event delegation for chords, line navigation, and word jumping
+    document.getElementById("songContainer").addEventListener("click", (e) => {
+      const chordEl = e.target.closest(".ch");
+      if (chordEl) {
+        e.stopPropagation();
+        const chord = chordEl.dataset.chord;
+        document.getElementById("sheetTitle").textContent = chord;
+        document.getElementById("diagramBox").innerHTML = renderChordSVG(chord);
+        const shape = getChordShape(chord);
+        document.getElementById("sheetNote").textContent = shape
+          ? `Dây 6 → 1: ${shape.map(f => (f < 0 ? "×" : f)).join(" · ")}`
+          : "";
+        document.getElementById("chordBackdrop").classList.add("open");
+        return;
+      }
+      if (e.target.closest("#prevLineBtn")) return jumpToLine(currentLineIndex() - 1);
+      if (e.target.closest("#nextLineBtn")) return jumpToLine(currentLineIndex() + 1);
+
+      const nextSlot = e.target.closest(".line-slot.next");
+      if (nextSlot) return jumpToLine(Number(nextSlot.dataset.li));
+
+      const wordEl = e.target.closest(".line-slot.current .w");
+      if (wordEl && (state.playing || state.wordIdx >= 0)) {
+        state.wordIdx = Number(wordEl.dataset.wi);
+        syncWordStates();
+        if (state.playing) scheduleNextWord();
+      }
+    });
+
+    document.getElementById("closeSheet").onclick = () =>
+      document.getElementById("chordBackdrop").classList.remove("open");
+    document.getElementById("chordBackdrop").onclick = (e) => {
+      if (e.target.id === "chordBackdrop") e.currentTarget.classList.remove("open");
+    };
+
+    // Transpose & font & theme controls
+    document.getElementById("toneDown").onclick = () => { state.semitones--; renderSong(); };
+    document.getElementById("toneUp").onclick = () => { state.semitones++; renderSong(); };
+    document.getElementById("toneReset").onclick = () => { state.semitones = 0; renderSong(); };
+
+    document.getElementById("toggleChords").onclick = (e) => {
+      state.showChords = !state.showChords;
+      document.body.classList.toggle("hide-chords", !state.showChords);
+      e.currentTarget.classList.toggle("active", state.showChords);
+    };
+
+    const setFont = (delta) => {
+      state.fontSize = Math.min(28, Math.max(14, state.fontSize + delta));
+      document.documentElement.style.setProperty("--lyric-size", state.fontSize + "px");
+    };
+    document.getElementById("fontDown").onclick = () => setFont(-2);
+    document.getElementById("fontUp").onclick = () => setFont(2);
+
+    document.getElementById("toggleTheme").onclick = (e) => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      e.currentTarget.textContent = next === "dark" ? "☀︎" : "☾";
+      document.querySelector('meta[name="theme-color"]').content = next === "dark" ? "#0b0d14" : "#faf6f0";
+    };
+
+    // Singing word-by-word fade-away engine (advances 2-line stage as each line completes)
+    function scheduleNextWord() {
+      clearTimeout(singTimer);
+      if (!state.playing) return;
+      const meta = WORD_META[state.wordIdx] || { weight: 1 };
+      const delay = (520 * meta.weight) / state.speed;
+      singTimer = setTimeout(() => {
+        if (!state.playing) return;
+        if (state.wordIdx >= WORD_META.length - 1) {
+          state.wordIdx = WORD_META.length;
+          renderSong();
+          togglePlaying(false);
+          return;
+        }
+        state.wordIdx++;
+        renderSong();
+        scheduleNextWord();
+      }, delay);
+    }
+
+    function togglePlaying(force) {
+      state.playing = typeof force === "boolean" ? force : !state.playing;
+      document.body.classList.toggle("is-playing", state.playing);
+      const btn = document.getElementById("scrollToggle");
+      btn.textContent = state.playing ? "⏸ Dừng" : "▶ Hát";
+      clearTimeout(singTimer);
+      if (state.playing) {
+        if (state.wordIdx < 0 || state.wordIdx >= WORD_META.length) state.wordIdx = 0;
+        renderSong();
+        scheduleNextWord();
+      }
+    }
+
+    document.getElementById("scrollToggle").onclick = () => togglePlaying();
+    document.getElementById("resetSing").onclick = () => {
+      togglePlaying(false);
+      state.wordIdx = -1;
+      renderSong(true);
+    };
+    document.getElementById("speedRange").oninput = (e) => {
+      state.speed = Number(e.target.value) / 10;
+      document.getElementById("speedLabel").textContent = state.speed.toFixed(1) + "x";
+      if (state.playing) scheduleNextWord();
+    };
+
+    // Wake Lock helper
+    const wakeBtn = document.getElementById("wakeBtn");
+    async function toggleWakeLock() {
+      if (!("wakeLock" in navigator)) {
+        wakeBtn.textContent = "Không hỗ trợ";
+        wakeBtn.disabled = true;
+        return;
+      }
+      if (state.wakeLock) {
+        await state.wakeLock.release();
+        state.wakeLock = null;
+        wakeBtn.classList.remove("active");
+        return;
+      }
+      try {
+        state.wakeLock = await navigator.wakeLock.request("screen");
+        wakeBtn.classList.add("active");
+        state.wakeLock.addEventListener("release", () => {
+          state.wakeLock = null;
+          wakeBtn.classList.remove("active");
+        });
+      } catch {
+        wakeBtn.classList.remove("active");
+      }
+    }
+    wakeBtn.onclick = toggleWakeLock;
+
+    renderSong();
+  </script>
+</body>
+</html>
